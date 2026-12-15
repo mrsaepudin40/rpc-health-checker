@@ -1,0 +1,51 @@
+{
+  "endpoint_name": "flaky-public-rpc (invented)",
+  "chain_name": "Example Chain",
+  "score": 0,
+  "verdict": "SWITCH NOW",
+  "hard_blockers": [
+    "Chain ID mismatch: expected 56, observed 97 — wrong network, every read is about a different chain.",
+    "Success rate 42.0% is below 50% — most requests fail; a watch on this endpoint is blind.",
+    "Latest block is 420s old (>300s) — the node is stalled or far behind; balances/prices are stale.",
+    "12 consecutive failures — endpoint is effectively down right now."
+  ],
+  "deductions": [
+    {
+      "points": 25,
+      "reason": "Median latency 2400ms (>2000ms) — too slow for timed claims"
+    },
+    {
+      "points": 15,
+      "reason": "p95 latency 6200ms (>5000ms) — worst calls time out watches"
+    },
+    {
+      "points": 15,
+      "reason": "Rate-limited (HTTP 429 / quota) during the test window"
+    },
+    {
+      "points": 20,
+      "reason": "Block lag 48 blocks (>20) behind the chain head"
+    },
+    {
+      "points": 15,
+      "reason": "Archive state needed but not supported — old-block reads will fail"
+    },
+    {
+      "points": 10,
+      "reason": "Endpoint not listed in official chain docs — provenance unverified"
+    },
+    {
+      "points": 15,
+      "reason": "Plain HTTP endpoint — requests can be read/modified in transit"
+    }
+  ],
+  "unknown_facts": [],
+  "summary": {
+    "latency_ms_median": 2400,
+    "latency_ms_p95": 6200,
+    "success_rate_percent": 42.0,
+    "block_lag_blocks": 48,
+    "block_age_seconds": 420,
+    "requests_tested": 50
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "endpoint_name": "slow-public-rpc (invented)",
+  "chain_name": "Example Chain",
+  "score": 59,
+  "verdict": "USE WITH FALLBACK",
+  "hard_blockers": [],
+  "deductions": [
+    {
+      "points": 8,
+      "reason": "Median latency 800ms (>500ms)"
+    },
+    {
+      "points": 8,
+      "reason": "p95 latency 2600ms (>2000ms)"
+    },
+    {
+      "points": 10,
+      "reason": "Success rate 98.5% (<99%)"
+    },
+    {
+      "points": 15,
+      "reason": "Rate-limited (HTTP 429 / quota) during the test window"
+    }
+  ],
+  "unknown_facts": [],
+  "summary": {
+    "latency_ms_median": 800,
+    "latency_ms_p95": 2600,
+    "success_rate_percent": 98.5,
+    "block_lag_blocks": 1,
+    "block_age_seconds": 10,
+    "requests_tested": 50
+  }
+}

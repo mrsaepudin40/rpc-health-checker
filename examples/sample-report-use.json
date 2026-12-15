@@ -1,0 +1,17 @@
+{
+  "endpoint_name": "official-fast-rpc (invented)",
+  "chain_name": "Example Chain",
+  "score": 100,
+  "verdict": "USE",
+  "hard_blockers": [],
+  "deductions": [],
+  "unknown_facts": [],
+  "summary": {
+    "latency_ms_median": 180,
+    "latency_ms_p95": 420,
+    "success_rate_percent": 100.0,
+    "block_lag_blocks": 0,
+    "block_age_seconds": 3,
+    "requests_tested": 50
+  }
+}
